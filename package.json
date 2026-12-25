@@ -1,0 +1,13 @@
+{
+  "name": "tetris-neon",
+  "version": "1.0.0",
+  "description": "Juego de Tetris Neon en HTML/JS y Android APK",
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/core": "^8.6.3"
+  }
+}

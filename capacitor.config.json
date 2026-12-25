@@ -1,0 +1,8 @@
+{
+  "appId": "com.antigravity.tetrisneon",
+  "appName": "Tetris Neon",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#090d16"
+  }
+}

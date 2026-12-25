@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tetris Neon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">T</span>
+        <div>
+          <h1>TETRIS</h1>
+          <p class="subtitle">Neon Edition</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Alternar sonido" title="Sonido">🔊</button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pausar juego" title="Pausa (P)">⏸</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <!-- Panel izquierdo (Hold + Stats en escritorio, compacto arriba en móvil) -->
+      <aside class="side-panel left-panel">
+        <section class="card mini-board-card">
+          <span class="card-label">HOLD</span>
+          <canvas id="hold-canvas" width="96" height="72"></canvas>
+        </section>
+
+        <section class="card stats-card">
+          <div class="stat-item">
+            <span class="card-label">PUNTOS</span>
+            <strong id="score-value">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="card-label">RÉCORD</span>
+            <strong id="best-value">0</strong>
+          </div>
+          <div class="stat-item">
+            <span class="card-label">NIVEL</span>
+            <strong id="level-value">1</strong>
+          </div>
+          <div class="stat-item">
+            <span class="card-label">LÍNEAS</span>
+            <strong id="lines-value">0</strong>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Tablero principal -->
+      <section class="board-stage">
+        <div class="board-frame">
+          <canvas id="board-canvas" width="300" height="600"></canvas>
+
+          <!-- Overlay de Inicio / Pausa / Game Over -->
+          <div id="game-overlay" class="overlay visible">
+            <div class="overlay-card">
+              <h2 id="overlay-title">TETRIS NEON</h2>
+              <p id="overlay-message">Usa las flechas o los controles táctiles para jugar.</p>
+              <div id="overlay-score-box" class="overlay-score hidden">
+                <span>Puntuación final</span>
+                <strong id="overlay-final-score">0</strong>
+              </div>
+              <button id="btn-start" class="primary-btn" type="button">JUGAR</button>
+              <div class="controls-hint">
+                <span>⬅️ ➡️ Mover</span>
+                <span>⬆️ Rotar</span>
+                <span>⬇️ Bajar</span>
+                <span>Espacio Caída rápida</span>
+                <span>C Guardar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel derecho (Siguientes piezas) -->
+      <aside class="side-panel right-panel">
+        <section class="card next-card">
+          <span class="card-label">SIGUIENTE</span>
+          <canvas id="next-canvas" width="96" height="220"></canvas>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Controles táctiles para móvil / Android -->
+    <footer class="touch-controls" aria-label="Controles táctiles">
+      <div class="touch-row touch-left-group">
+        <button id="touch-left" class="ctrl-btn" type="button" aria-label="Mover izquierda">◀</button>
+        <button id="touch-down" class="ctrl-btn" type="button" aria-label="Bajar rápido">▼</button>
+        <button id="touch-right" class="ctrl-btn" type="button" aria-label="Mover derecha">▶</button>
+      </div>
+      <div class="touch-row touch-right-group">
+        <button id="touch-hold" class="ctrl-btn ctrl-secondary" type="button" aria-label="Guardar pieza">HOLD</button>
+        <button id="touch-rotate" class="ctrl-btn ctrl-accent" type="button" aria-label="Rotar pieza">↻</button>
+        <button id="touch-drop" class="ctrl-btn ctrl-primary" type="button" aria-label="Soltar pieza">⤓</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
