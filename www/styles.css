@@ -297,6 +297,12 @@ html, body {
   border-radius: 6px;
 }
 
+.overlay-card .menu-foot {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
 /* Controles táctiles */
 .touch-controls {
   display: flex;
