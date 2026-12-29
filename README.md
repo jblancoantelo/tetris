@@ -60,6 +60,12 @@ Disponible como **web estática** y como **APK para Android**.
 - El botón de sonido activa o silencia los efectos al instante.
 - Solo se guarda el **récord** en `localStorage`; no hay cuentas, backend ni telemetría.
 
+## Novedades y actualizaciones
+
+- El botón **NOVEDADES** del menú abre el centro de actualizaciones: versión instalada, notas de esa versión extraídas de `CHANGELOG.md`, historial completo desplegable y botón **Buscar actualización**.
+- En la web descarga la nueva compilación con el service worker y recarga la página; en el APK consulta la última release de GitHub y abre la descarga del `Tetris-vX.Y.Z.apk` en el navegador.
+- El botón muestra un indicador dorado cuando hay una actualización disponible. No hay comprobaciones automáticas en segundo plano.
+
 ---
 
 ## Documentación
